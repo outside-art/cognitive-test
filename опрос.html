@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Проверка когнитивных функций</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #f5f5f5;
+        }
+
+        /* Монохромный контейнер */
+        .card {
+            background-color: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            max-width: 560px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.2s ease;
+        }
+
+        /* Заголовок */
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            background: none;
+        }
+
+        .divider {
+            width: 48px;
+            height: 2px;
+            background-color: #333333;
+            margin: 1.25rem auto 1.5rem auto;
+        }
+
+        /* Описание */
+        .description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        /* Главная кнопка — строгая, ч/б */
+        .btn-survey {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: 0 2px 5px rgba(255, 255, 255, 0.05);
+            font-family: inherit;
+        }
+
+        .btn-survey:hover {
+            background-color: #e6e6e6;
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        .btn-survey:active {
+            transform: scale(0.96);
+        }
+
+        /* Уведомление о почте */
+        .info-note {
+            font-size: 0.8rem;
+            color: #6b6b6b;
+            background-color: #111111;
+            padding: 0.75rem 1rem;
+            border-radius: 1.2rem;
+            display: inline-block;
+            border-left: 3px solid #3a3a3a;
+            margin-top: 0.5rem;
+        }
+
+        .info-note svg {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        /* доп. текст внизу */
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #3a3a3a;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 1.5rem;
+        }
+
+        /* минималистичный акцент */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #1f1f1f;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.75rem 1.25rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .btn-survey {
+                font-size: 1rem;
+                padding: 0.75rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>ПРОВЕРКА<br>КОГНИТИВНЫХ ФУНКЦИЙ</h1>
+        <div class="divider"></div>
+        
+        <div class="description">
+            Оценка влияния коротких видео<br>на внимание, память и концентрацию.
+        </div>
+
+        <!-- ЕДИНСТВЕННАЯ КНОПКА: переход на Google Forms -->
+        <a href="https://forms.gle/Mn9wo3B25VrwtZVY8" target="_blank" rel="noopener noreferrer" class="btn-survey">
+            ⚡ ПРОЙТИ ОПРОС
+        </a>
+
+        <!-- Текст, который вы просили: результаты отправят на почту -->
+        <div class="info-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: -2px;">
+                <path d="M22 6L12 13L2 6M22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6M22 6L12 13L2 6" stroke="#8f8f8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 6L12 13L22 6" stroke="#8f8f8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Результаты опроса будут отправлены на вашу почту
+        </div>
+
+        <div class="footer">
+            <span>анонимно · конфиденциально</span>
+        </div>
+    </div>
+
+    <!-- небольшой скрипт для опционального отслеживания (чисто визуально ничего не ломает) -->
+    <script>
+        // этот код просто открывает ссылку в новой вкладке, если вдруг ссылка не сработает
+        // но мы уже используем тег <a>, поэтому он здесь только для бекапа.
+        const btn = document.querySelector('.btn-survey');
+        if (btn && btn.tagName === 'A') {
+            // всё уже работает как ссылка
+            console.log('Сайт готов: кнопка ведёт на форму Google');
+        }
+    </script>
+</body>
+</html>
